@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio SPA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hidden-section { display: none; }
+    .active-link { color: #22b943; font-weight: bold; }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+ 
+  <nav class="flex justify-between items-center bg-white px-6 py-4 shadow-md">
+    <div class="text-xl font-bold">MyPortfolio</div>
+    <ul class="hidden md:flex space-x-6">
+      <li><a href="#home" class="nav-link active-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+   
+    <button id="menuBtn" class="md:hidden text-2xl">☰</button>
+  </nav>
+
+ 
+  <div id="mobileMenu" class="hidden bg-white shadow-md md:hidden">
+    <ul class="flex flex-col p-4 space-y-2">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+
+ 
+  <section id="home" class="p-10 text-center">
+    <h1 class="text-4xl font-bold mb-4">Welcome to My Portfolio</h1>
+    <p class="text-lg mb-6">I am an aspiring web developer 🚀</p>
+    <button class="px-6 py-2 bg-blue-500 text-white rounded">Hire Me</button>
+  </section>
+
+  <section id="about" class="hidden-section p-10">
+    <h2 class="text-3xl font-bold mb-4">About Me</h2>
+    <p class="mb-4">Here is my professional introduction.</p>
+    <ul class="list-disc ml-6">
+      <li> Web Development Skills</li>
+      <li> Work Experience Timeline</li>
+      <li> Education Background</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="hidden-section p-10">
+    <h2 class="text-3xl font-bold mb-6">Projects</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-4 shadow hover:scale-105 transition">
+        <img src="https://via.placeholder.com/300" alt="Project 1">
+        <h3 class="mt-2 font-semibold">Project One</h3>
+        <p>HTML, CSS, JS</p>
+      </div>
+      <div class="bg-white p-4 shadow hover:scale-105 transition">
+        <img src="https://via.placeholder.com/300" alt="Project 2">
+        <h3 class="mt-2 font-semibold">Project Two</h3>
+        <p>React, Tailwind</p>
+      </div>
+      <div class="bg-white p-4 shadow hover:scale-105 transition">
+        <img src="https://via.placeholder.com/300" alt="Project 3">
+        <h3 class="mt-2 font-semibold">Project Three</h3>
+        <p>Node.js, Express</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="hidden-section p-10">
+    <h2 class="text-3xl font-bold mb-4">Contact Me</h2>
+    <form class="space-y-4 max-w-md">
+      <input type="text" placeholder="Name" class="w-full p-2 border rounded">
+      <input type="email" placeholder="Email" class="w-full p-2 border rounded">
+      <textarea placeholder="Message" class="w-full p-2 border rounded"></textarea>
+      <button class="px-6 py-2 bg-green-500 text-white rounded">Send</button>
+    </form>
+  </section>
+
+  
+  <script>
+    const links = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuBtn = document.getElementById("menuBtn");
+
+    
+    links.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const targetId = link.getAttribute("href").substring(1);
+
+        sections.forEach(sec => sec.classList.add("hidden-section"));
+        document.getElementById(targetId).classList.remove("hidden-section");
+
+        links.forEach(l => l.classList.remove("active-link"));
+        document.querySelectorAll(a[href="#${targetId}"]).forEach(l => l.classList.add("active-link"));
+
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+   
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html
